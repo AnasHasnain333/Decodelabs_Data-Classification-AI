@@ -10,7 +10,7 @@
 [![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](https://jupyter.org/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-[View Notebook](notebook/Data_Classification.ipynb) · [Report Issue](https://github.com/AnasHasnain333/data-classification-ai/issues) · [Author](#-author)
+[Live Demo](web/index.html) · [View Notebook](notebook/Data_Classification.ipynb) · [Report Issue](https://github.com/AnasHasnain333/data-classification-ai/issues) · [Author](#-author)
 
 </div>
 
@@ -19,6 +19,7 @@
 ## 📋 Table of Contents
 
 - [Overview](#-overview)
+- [Live Demo](#-live-demo)
 - [Requirements Covered](#-requirements-covered)
 - [Dataset](#-dataset)
 - [Model](#-model)
@@ -38,6 +39,23 @@
 build a complete, minimal, end-to-end **classification pipeline**: load a
 dataset, split it correctly, train a simple algorithm, and evaluate it
 honestly — the foundation every larger ML project is built on.
+
+## 🌐 Live Demo
+
+Open [`web/index.html`](web/index.html) directly in any browser — no server,
+no build step. It's a self-contained page that presents the whole project
+visually: the pipeline, the evaluation results, and a **live interactive
+classifier** where you can drag sliders to describe a flower's measurements
+and see the predicted species computed in real time, right in the browser
+(a small JavaScript K-Nearest Neighbors implementation, using the same
+150 training specimens as the Python model).
+
+```bash
+# from the project root
+open web/index.html        # macOS
+start web/index.html       # Windows
+xdg-open web/index.html    # Linux
+```
 
 ## ✅ Requirements Covered
 
@@ -110,6 +128,9 @@ data-classification-ai/
 ├── images/
 │   ├── confusion_matrix.png        # Generated evaluation chart
 │   └── pairplot.png                # Generated exploratory chart
+├── web/
+│   ├── index.html                  # Interactive browser demo (live classifier)
+│   └── images/                     # Copies of charts used by the web page
 ├── requirements.txt                # Python dependencies
 ├── .gitignore
 ├── LICENSE
@@ -159,6 +180,12 @@ This will:
 jupyter notebook notebook/Data_Classification.ipynb
 ```
 
+### 6. Or just open the live demo
+
+```bash
+open web/index.html
+```
+
 ---
 
 ## 🔍 Pipeline Explained
@@ -183,6 +210,7 @@ jupyter notebook notebook/Data_Classification.ipynb
 - Add cross-validation instead of a single train/test split
 - Tune `n_neighbors` with a grid search
 - Wrap the trained model in a simple Flask/FastAPI endpoint for predictions
+- Deploy `web/index.html` with GitHub Pages for a shareable public link
 
 ---
 
